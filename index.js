@@ -1,29 +1,11 @@
-
-const express = require("express");
+import express from 'express';
 
 const app = express();
 
-app.use(express.json());
-
-app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "Hello Boss! GitHub Actions is working!",
-        status: "Success"
-    });
+app.get('/', (req, res) => {
+  res.send('Hello, World!');
 });
 
-app.get("/health", (req, res) => {
-    res.status(200).json({
-        status: "healthy"
-    });
+app.listen(3000, () => {
+  console.log('Server is running on port 3000');
 });
-
-module.exports = app;
-
-if (require.main === module) {
-    const PORT = process.env.PORT || 8000;
-
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
-}
